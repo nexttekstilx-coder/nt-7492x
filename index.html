@@ -481,7 +481,7 @@
     .main { padding: 14px; }
   }
   @media (max-width: 600px) {
-    .kpi-grid, .settings-grid, .grid-2, .grid-3, .grid-4, .img-slots, .job-imgs, .form-row, .job-meta-box { grid-template-columns: 1fr; }
+    .kpi-grid, .settings-grid, .grid-2, .grid-3, .grid-4, .form-row, .job-meta-box { grid-template-columns: 1fr; }
     .size-table-mini { grid-template-columns: repeat(4, 1fr); }
   }
 
@@ -821,7 +821,108 @@
     }
   }
 
-  </style>
+  
+  /* Same-code Order Grouping */
+  tr.order-group-head td {
+    background: #fef2f2 !important;
+    border-top: 2px solid #dc2626 !important;
+    border-bottom: 1px solid #fecaca !important;
+    padding: 8px 12px !important;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  tr.order-group-head:hover td { background: #fee2e2 !important; }
+  tr.order-group-item td:first-child { border-left: 3px solid #dc2626 !important; }
+  .og-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+  }
+  .og-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .og-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; }
+  .og-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 6px;
+    background: #dc2626; color: #fff; font-size: 11px; font-weight: 800;
+  }
+
+  /* İmalatçı Kişisel Alan Quick Actions & Monthly Tax Summary */
+  .io-action-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+    padding: 12px 14px; background: #fff; border: 1px solid var(--border);
+    border-radius: 14px; box-shadow: 0 2px 10px rgba(9,9,11,.04);
+  }
+  .io-action-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .io-month-filter { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .io-summary-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px;
+  }
+  .io-sum-box {
+    background: #fafafa; border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px;
+  }
+  .io-sum-box.tax { background: #fef2f2; border-color: #fecaca; }
+  .io-sum-box.net { background: #09090b; border-color: #09090b; color: #fff; }
+  .io-sum-lbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+  .io-sum-box.net .io-sum-lbl { color: #a1a1aa; }
+  .io-sum-val { font-size: 18px; font-weight: 900; margin-top: 3px; }
+  .io-sum-sub { font-size: 11px; color: var(--text-2); margin-top: 2px; }
+  .io-sum-box.net .io-sum-sub { color: #d4d4d8; }
+  .io-calc-grid {
+    display: grid; grid-template-columns: 125px 1.5fr 80px 105px 115px 135px 115px auto;
+    gap: 10px; align-items: end;
+  }
+  .io-exp-grid {
+    display: grid; grid-template-columns: 125px 140px 1.3fr 120px 75px 100px 110px 115px auto;
+    gap: 10px; align-items: end;
+  }
+  .io-row-calc-preview {
+    font-size: 11.5px; color: var(--text-2); margin-top: 8px;
+    background: #f4f4f5; border-radius: 8px; padding: 7px 11px; display: inline-block;
+  }
+
+  @media (max-width: 900px) {
+    .io-summary-grid { grid-template-columns: repeat(2, 1fr); }
+    .io-calc-grid, .io-exp-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 680px) {
+    /* Mobile Side-by-Side Front & Back Images */
+    .job-imgs {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 8px !important;
+    }
+    .job-img-box {
+      border-radius: 9px;
+    }
+    .job-img-box span {
+      font-size: 10px;
+      padding: 4px 7px;
+      letter-spacing: .02em;
+    }
+    .job-img-box span small {
+      font-size: 9px;
+      opacity: .85;
+    }
+    .job-img-box img,
+    .job-img-empty {
+      height: 165px !important;
+      padding: 4px !important;
+    }
+    .img-slots {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 8px !important;
+    }
+    .io-action-bar { padding: 10px; }
+    .io-action-btns { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+    .io-action-btns .btn { width: 100%; justify-content: center; font-size: 12.5px; }
+    .io-month-filter { width: 100%; justify-content: space-between; }
+    .io-calc-grid, .io-exp-grid { grid-template-columns: 1fr !important; }
+    .io-summary-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .io-sum-val { font-size: 16px; }
+  }
+
+</style>
 <script>
 // Bağımsız barındırma (nexttekstil.com/yonetim/ veya Netlify/Cloudflare Pages) API Köprüsü
 window.NT_API_URL = "https://script.google.com/macros/s/AKfycbyu0Z-ag4BuiuAF9POXBZSWzR8EK_Pb-ugC453KkMO6UnqKUpHx5yGSwrfvTZ-fPNuffQ/exec";
@@ -1608,31 +1709,87 @@ window.NT_API_URL = "https://script.google.com/macros/s/AKfycbyu0Z-ag4BuiuAF9POX
 
   <!-- ÖZEL ALAN: İMALATÇI (Sadece İmalatçı Görür, Yöneticide Gizli) -->
   <section class="view" id="view-ima-ozel">
+    <div class="io-action-bar">
+      <div class="io-action-btns">
+        <button type="button" class="btn btn-dark btn-sm" id="btn-io-my-orders" onclick="ioScrollTo('io-orders-section')">
+          Siparişlerim (<span id="io-btn-ord-cnt">0</span>)
+        </button>
+        <button type="button" class="btn btn-accent btn-sm" id="btn-io-add-order" onclick="ioFocusAddOrder()">
+          + Sipariş Ekle
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="ioScrollTo('io-exp-section')">
+          Nakışçı / Atölye Hesapla
+        </button>
+      </div>
+      <div class="io-month-filter">
+        <label style="font-size:12px;font-weight:700;color:var(--text-2);">Dönem:</label>
+        <input class="input" type="month" id="io-month" style="width:145px;min-height:36px;padding:4px 8px;">
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--text-2);cursor:pointer;">
+          <input type="checkbox" id="io-all-months" style="width:15px;height:15px;"> Tümü
+        </label>
+      </div>
+    </div>
+
     <div class="kpi-grid">
       <div class="card kpi"><div class="kpi-lbl">Kişisel Sipariş Toplamı</div><div class="kpi-val num" id="io-ord-tot">₺0</div><div class="kpi-sub" id="io-ord-sub">0 sipariş</div></div>
-      <div class="card kpi"><div class="kpi-lbl">Kişisel Vergi / KDV</div><div class="kpi-val num" id="io-kdv-tot" style="color:var(--accent);">₺0</div><div class="kpi-sub">Faturalı siparişlerden</div></div>
-      <div class="card kpi"><div class="kpi-lbl">Nakışçı &amp; Atölye Ödenen</div><div class="kpi-val num" id="io-exp-paid" style="color:var(--green);">₺0</div><div class="kpi-sub">Tamamlanan ödemeler</div></div>
-      <div class="card kpi dark"><div class="kpi-lbl">Kalan Kişisel Borç</div><div class="kpi-val num" id="io-exp-debt">₺0</div><div class="kpi-sub">Bekleyen nakışçı / atölye</div></div>
+      <div class="card kpi"><div class="kpi-lbl">Kişisel Satış Vergisi (KDV)</div><div class="kpi-val num" id="io-kdv-tot" style="color:var(--accent);">₺0</div><div class="kpi-sub">Faturalı satışlardan toplanan</div></div>
+      <div class="card kpi"><div class="kpi-lbl">Nakışçı &amp; Atölye Masrafı</div><div class="kpi-val num" id="io-exp-paid" style="color:var(--green);">₺0</div><div class="kpi-sub" id="io-exp-paid-sub">Ödenen masraflar</div></div>
+      <div class="card kpi dark"><div class="kpi-lbl">Kalan Borç / Net</div><div class="kpi-val num" id="io-exp-debt">₺0</div><div class="kpi-sub" id="io-exp-debt-sub">Bekleyen nakışçı / atölye</div></div>
     </div>
 
-    <div class="card entry-card">
-      <div class="card-title">Kişisel Siparişim Ekle (Sadece Sen Görürsün)</div>
-      <form class="form-row" id="io-order-form" style="grid-template-columns:130px 1.6fr 120px 140px 115px auto;">
+    <div class="card entry-card" id="io-tax-summary-card">
+      <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <span>Aylık Kişisel Vergi &amp; Masraf Hesabı</span>
+        <span class="pill pill-gray" id="io-period-badge">Bu Ay</span>
+      </div>
+      <div class="io-summary-grid">
+        <div class="io-sum-box">
+          <div class="io-sum-lbl">Toplam Satış</div>
+          <div class="io-sum-val num" id="io-sum-sales">₺0</div>
+          <div class="io-sum-sub" id="io-sum-sales-sub">Tahsil edilen: ₺0</div>
+        </div>
+        <div class="io-sum-box tax">
+          <div class="io-sum-lbl" style="color:#b91c1c;">Satış Vergileri Toplamı (KDV)</div>
+          <div class="io-sum-val num" id="io-sum-tax" style="color:#dc2626;">₺0</div>
+          <div class="io-sum-sub" id="io-sum-tax-sub">0 faturalı sipariş</div>
+        </div>
+        <div class="io-sum-box">
+          <div class="io-sum-lbl">Toplam Masraf</div>
+          <div class="io-sum-val num" id="io-sum-exp">₺0</div>
+          <div class="io-sum-sub" id="io-sum-exp-sub">Nakışçı: ₺0 · Atölye: ₺0</div>
+        </div>
+        <div class="io-sum-box net">
+          <div class="io-sum-lbl">Net Kazanç (Vergi &amp; Masraf Sonrası)</div>
+          <div class="io-sum-val num" id="io-sum-net">₺0</div>
+          <div class="io-sum-sub">Satış − KDV − Masraf</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card entry-card" id="io-orders-section">
+      <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <span>Siparişlerim — Kişisel Sipariş Ekle (Sadece Sen Görürsün)</span>
+        <span class="pill pill-red" style="font-size:11px;">Yöneticiye Gizli</span>
+      </div>
+      <form class="io-calc-grid" id="io-order-form">
         <div class="field"><label>Tarih</label><input class="input" type="date" id="io-o-date" required></div>
-        <div class="field"><label>Müşteri / Sipariş Detayı</label><input class="input" id="io-o-desc" placeholder="Örn: X Firma · 20 Polar" required></div>
-        <div class="field"><label>Tutar</label><input class="input num" type="number" min="0" step="0.01" id="io-o-amt" placeholder="0" required></div>
+        <div class="field"><label>Müşteri / Sipariş Detayı</label><input class="input" id="io-o-desc" placeholder="Örn: X Firma · Siyah Polar" required></div>
+        <div class="field"><label>Adet</label><input class="input num" type="number" min="1" step="1" id="io-o-qty" value="1"></div>
+        <div class="field"><label>Birim Fiyat</label><input class="input num" type="number" min="0" step="0.01" id="io-o-unit" placeholder="0"></div>
+        <div class="field"><label>Toplam Tutar</label><input class="input num" type="number" min="0" step="0.01" id="io-o-amt" placeholder="0" required></div>
         <div class="field"><label>Vergi / KDV</label><select class="select" id="io-o-inv"><option value="faturali">Faturalı (%10 KDV)</option><option value="faturasiz">Faturasız (%0)</option></select></div>
         <div class="field"><label>Durum</label><select class="select" id="io-o-st"><option value="bekliyor">Bekliyor</option><option value="odendi">Ödendi</option></select></div>
-        <button type="submit" class="btn btn-accent">Ekle</button>
+        <button type="submit" class="btn btn-accent">Kaydet</button>
       </form>
-      <div class="table-scroll" id="io-orders-table"></div>
+      <div id="io-o-preview" class="io-row-calc-preview" style="display:none;"></div>
+      <div class="table-scroll" id="io-orders-table" style="margin-top:10px;"></div>
     </div>
 
-    <div class="card entry-card">
-      <div class="card-title">Nakışçı Ödemesi / Atölye Ödemesi &amp; Borç Ekle</div>
-      <form class="form-row" id="io-exp-form" style="grid-template-columns:130px 150px 1.5fr 120px 115px auto;">
+    <div class="card entry-card" id="io-exp-section">
+      <div class="card-title">Nakışçı &amp; Atölye İş Hesaplama · Masraf &amp; Borç Ekle</div>
+      <form class="io-exp-grid" id="io-exp-form">
         <div class="field"><label>Tarih</label><input class="input" type="date" id="io-e-date" required></div>
-        <div class="field"><label>Ödeme Türü</label>
+        <div class="field"><label>İş / Ödeme Türü</label>
           <select class="select" id="io-e-kind">
             <option>Nakışçı Ödemesi</option>
             <option>Atölye Ödemesi</option>
@@ -1640,12 +1797,15 @@ window.NT_API_URL = "https://script.google.com/macros/s/AKfycbyu0Z-ag4BuiuAF9POX
             <option>Kişisel Borç</option>
           </select>
         </div>
-        <div class="field"><label>Açıklama / Kişi</label><input class="input" id="io-e-desc" placeholder="Örn: Ali Nakış · avans" required></div>
-        <div class="field"><label>Tutar</label><input class="input num" type="number" min="0" step="0.01" id="io-e-amt" placeholder="0" required></div>
+        <div class="field"><label>Açıklama / Kişi</label><input class="input" id="io-e-desc" placeholder="Örn: Ali Nakış · logo nakışı" required></div>
+        <div class="field"><label>İlgili Sipariş</label><select class="select" id="io-e-order"><option value="">Genel / Bağımsız</option></select></div>
+        <div class="field"><label>Adet</label><input class="input num" type="number" min="1" step="1" id="io-e-qty" value="1"></div>
+        <div class="field"><label>Birim Fiyat</label><input class="input num" type="number" min="0" step="0.01" id="io-e-unit" placeholder="0"></div>
+        <div class="field"><label>Toplam Tutar</label><input class="input num" type="number" min="0" step="0.01" id="io-e-amt" placeholder="0" required></div>
         <div class="field"><label>Durum</label><select class="select" id="io-e-st"><option value="odendi">Ödendi</option><option value="bekliyor">Borç / Bekliyor</option></select></div>
-        <button type="submit" class="btn btn-dark">Kaydet</button>
+        <button type="submit" class="btn btn-dark">Hesaba Ekle</button>
       </form>
-      <div class="table-scroll" id="io-exp-table"></div>
+      <div class="table-scroll" id="io-exp-table" style="margin-top:10px;"></div>
     </div>
   </section>
 
@@ -3602,11 +3762,15 @@ window.NT_API_URL = "https://script.google.com/macros/s/AKfycbyu0Z-ag4BuiuAF9POX
         </td>
       </tr>`).join("") + `</tbody></table>` : `<div class="empty" style="padding:14px;">Henüz reklam masrafı girilmedi.</div>`;
 
-    // Pazarlama Table
-    const ordRows = state.orders.filter(o => !q || o.customer.toLowerCase().includes(q) || (o.sku||"").toLowerCase().includes(q) || (o.phone||"").includes(q));
-    document.getElementById("orders-table").innerHTML = ordRows.length ? `<table>
-      <thead><tr><th>Görseller</th><th>Müşteri / İletişim</th><th>Ürün &amp; Bedenler</th><th>Termin (8 İş Günü)</th><th class="right">Tutar / Kapora</th><th>Durum</th><th class="right">Aktar &amp; İşlem</th></tr></thead><tbody>` +
-      ordRows.map(o => `<tr>
+    // Pazarlama Table — aynı sipariş kodlu kayıtları tek grup altında topla
+    const ordRows = state.orders.filter(o => !q || (o.customer||"").toLowerCase().includes(q) || (o.sku||"").toLowerCase().includes(q) || (o.code||"").toLowerCase().includes(q) || (o.phone||"").includes(q));
+    window.COLLAPSED_ORDER_GROUPS = window.COLLAPSED_ORDER_GROUPS || new Set();
+    window.toggleOrderGroup = window.toggleOrderGroup || function(codeKey) {
+      if (window.COLLAPSED_ORDER_GROUPS.has(codeKey)) window.COLLAPSED_ORDER_GROUPS.delete(codeKey);
+      else window.COLLAPSED_ORDER_GROUPS.add(codeKey);
+      render();
+    };
+    const renderOrdRowHtml = (o, isGrouped) => `<tr class="${isGrouped ? 'order-group-item' : ''}">
         <td><div class="thumb-pair">
           ${o.frontImg ? `<img class="thumb" src="${o.frontImg}" title="Ön Görsel" onclick="openLightbox(this.src)">` : `<span class="pill pill-gray" style="font-size:10px;">Ön yok</span>`}
           ${o.backImg ? `<img class="thumb" src="${o.backImg}" title="Arka Görsel" onclick="openLightbox(this.src)">` : `<span class="pill pill-gray" style="font-size:10px;">Arka yok</span>`}
@@ -3623,7 +3787,53 @@ window.NT_API_URL = "https://script.google.com/macros/s/AKfycbyu0Z-ag4BuiuAF9POX
           <button class="icon-btn" onclick="editOrder('${o.id}')" title="Düzenle">✎</button>
           <button class="icon-btn del" onclick="delOrder('${o.id}')" title="Sil">✕</button>
         </td>
-      </tr>`).join("") + `</tbody></table>` : `<div class="empty">Henüz sipariş girilmedi. Yukarıdaki formdan ekleyebilirsin.</div>`;
+      </tr>`;
+
+    const groupedOrdersMap = new Map();
+    ordRows.forEach(o => {
+      const ck = String(o.code || "SP").trim().toUpperCase();
+      if (!groupedOrdersMap.has(ck)) groupedOrdersMap.set(ck, []);
+      groupedOrdersMap.get(ck).push(o);
+    });
+
+    let ordBodyHtml = "";
+    groupedOrdersMap.forEach((items, ck) => {
+      if (items.length === 1) {
+        ordBodyHtml += renderOrdRowHtml(items[0], false);
+      } else {
+        const isCollapsed = window.COLLAPSED_ORDER_GROUPS.has(ck);
+        const totQty = items.reduce((a,b)=>a+(+b.qty||0), 0);
+        const totAmt = items.reduce((a,b)=>a+(+b.amount||0), 0);
+        const totIma = items.reduce((a,b)=>a+(+b.imaCost||0), 0);
+        const totDep = items.reduce((a,b)=>a+(+b.deposit||0), 0);
+        const custName = items[0].customer || "";
+        ordBodyHtml += `<tr class="order-group-head" onclick="toggleOrderGroup('${esc(ck)}')">
+          <td colspan="7">
+            <div class="og-bar">
+              <div class="og-left">
+                <span class="og-toggle">${isCollapsed ? '+' : '−'}</span>
+                <span class="sku" style="background:var(--accent);">${esc(ck)}</span>
+                <strong>${esc(custName)}</strong>
+                <span class="pill pill-red" style="font-size:10.5px;">${items.length} kalem tek grup</span>
+                <span class="pill pill-gray" style="font-size:10.5px;">Toplam ${totQty} Adet</span>
+              </div>
+              <div class="og-right num">
+                <span><strong>Toplam: ${fmt(totAmt)}</strong></span>
+                <span style="color:var(--text-2);">İmalat: ${fmt(totIma)}</span>
+                <span style="color:var(--text-2);">Kapora: ${fmt(totDep)}</span>
+              </div>
+            </div>
+          </td>
+        </tr>`;
+        if (!isCollapsed) {
+          ordBodyHtml += items.map(it => renderOrdRowHtml(it, true)).join("");
+        }
+      }
+    });
+
+    document.getElementById("orders-table").innerHTML = ordRows.length ? `<table>
+      <thead><tr><th>Görseller</th><th>Müşteri / İletişim</th><th>Ürün &amp; Bedenler</th><th>Termin (8 İş Günü)</th><th class="right">Tutar / Kapora</th><th>Durum</th><th class="right">Aktar &amp; İşlem</th></tr></thead><tbody>` +
+      ordBodyHtml + `</tbody></table>` : `<div class="empty">Henüz sipariş girilmedi. Yukarıdaki formdan ekleyebilirsin.</div>`;
 
     // İmalat Grid (Large Clear Front/Back Images + Customer Info + Sizes + Notes + 8 Business Days)
     const imaRows = state.production.filter(j => {
@@ -4425,31 +4635,90 @@ window.NT_API_URL = "https://script.google.com/macros/s/AKfycbyu0Z-ag4BuiuAF9POX
   };
 
   function renderPersonalAreas() {
-    // İmalatçı Kişisel Alan
-    const ioOrds = (state.imaPersonal && state.imaPersonal.orders) || [];
-    const ioExps = (state.imaPersonal && state.imaPersonal.expenses) || [];
+    // İmalatçı Kişisel Alan (Siparişlerim + Nakışçı/Atölye Hesap + Aylık Vergi & Masraf)
+    const ioAllOrds = (state.imaPersonal && state.imaPersonal.orders) || [];
+    const ioAllExps = (state.imaPersonal && state.imaPersonal.expenses) || [];
+
+    const ioMonthEl = document.getElementById("io-month");
+    const ioAllChk = document.getElementById("io-all-months");
+    if (ioMonthEl && !ioMonthEl.value) ioMonthEl.value = today().slice(0, 7);
+    const selMonth = ioMonthEl ? ioMonthEl.value : today().slice(0, 7);
+    const showAll = ioAllChk ? ioAllChk.checked : false;
+
+    const inPeriod = d => showAll || !selMonth || String(d || "").slice(0, 7) === selMonth;
+    const ioOrds = ioAllOrds.filter(o => inPeriod(o.date));
+    const ioExps = ioAllExps.filter(x => inPeriod(x.date));
+
+    const calcKdv = o => o.invoiceType === "faturasiz" ? 0 : ((+o.amount||0) - ((+o.amount||0)/1.10));
+
     const ioOrdTot = ioOrds.reduce((a,b)=>a+(+b.amount||0), 0);
-    const ioKdvTot = ioOrds.reduce((a,b)=>a+(b.invoiceType==="faturasiz"?0:((+b.amount||0)-((+b.amount||0)/1.10))), 0);
+    const ioOrdPaid = ioOrds.filter(x=>x.status==="odendi").reduce((a,b)=>a+(+b.amount||0), 0);
+    const ioKdvTot = ioOrds.reduce((a,b)=>a+calcKdv(b), 0);
+    const ioInvCount = ioOrds.filter(o=>o.invoiceType!=="faturasiz").length;
+
+    const ioExpTot = ioExps.reduce((a,b)=>a+(+b.amount||0), 0);
     const ioExpPaid = ioExps.filter(x=>x.status==="odendi").reduce((a,b)=>a+(+b.amount||0), 0);
     const ioExpDebt = ioExps.filter(x=>x.status!=="odendi").reduce((a,b)=>a+(+b.amount||0), 0);
+    const ioNakTot = ioExps.filter(x=>String(x.kind||"").includes("Nakış")).reduce((a,b)=>a+(+b.amount||0), 0);
+    const ioAtoTot = ioExps.filter(x=>String(x.kind||"").includes("Atölye")).reduce((a,b)=>a+(+b.amount||0), 0);
+    const ioNet = ioOrdTot - ioKdvTot - ioExpTot;
+
     const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setT("io-btn-ord-cnt", ioAllOrds.length);
+    setT("io-period-badge", showAll ? "Tüm Zamanlar" : selMonth);
     setT("io-ord-tot", fmt(ioOrdTot));
-    setT("io-ord-sub", `${ioOrds.length} kişisel sipariş`);
+    setT("io-ord-sub", `${ioOrds.length} sipariş · Tahsil: ${fmt(ioOrdPaid)}`);
     setT("io-kdv-tot", fmt(ioKdvTot));
     setT("io-exp-paid", fmt(ioExpPaid));
+    setT("io-exp-paid-sub", `Toplam masraf: ${fmt(ioExpTot)}`);
     setT("io-exp-debt", fmt(ioExpDebt));
+    setT("io-exp-debt-sub", `Bekleyen nakışçı / atölye borcu`);
+
+    setT("io-sum-sales", fmt(ioOrdTot));
+    setT("io-sum-sales-sub", `Tahsil: ${fmt(ioOrdPaid)} · Bekleyen: ${fmt(ioOrdTot - ioOrdPaid)}`);
+    setT("io-sum-tax", fmt(ioKdvTot));
+    setT("io-sum-tax-sub", `${ioInvCount} faturalı siparişin satış vergisi (%10)`);
+    setT("io-sum-exp", fmt(ioExpTot));
+    setT("io-sum-exp-sub", `Nakışçı: ${fmt(ioNakTot)} · Atölye: ${fmt(ioAtoTot)}`);
+    const netEl = document.getElementById("io-sum-net");
+    if (netEl) {
+      netEl.textContent = fmt(ioNet);
+      netEl.style.color = ioNet >= 0 ? "#4ade80" : "#f87171";
+    }
+
+    // İlgili sipariş dropdown'u
+    const ioOrdSel = document.getElementById("io-e-order");
+    if (ioOrdSel) {
+      const prevVal = ioOrdSel.value;
+      ioOrdSel.innerHTML = `<option value="">Genel / Bağımsız</option>` +
+        ioAllOrds.slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).map(o =>
+          `<option value="${esc(o.id)}">${esc((o.desc||"Sipariş").slice(0,32))} (${fmt(o.amount)})</option>`
+        ).join("");
+      if (prevVal) ioOrdSel.value = prevVal;
+    }
+
     const ioOTbl = document.getElementById("io-orders-table");
-    if (ioOTbl) ioOTbl.innerHTML = ioOrds.length ? `<table><thead><tr><th>Tarih</th><th>Müşteri / Detay</th><th>Vergi</th><th class="right">Tutar</th><th class="right">KDV</th><th>Durum</th><th class="right">Sil</th></tr></thead><tbody>` +
+    if (ioOTbl) ioOTbl.innerHTML = ioOrds.length ? `<table><thead><tr><th>Tarih</th><th>Müşteri / Sipariş Detayı</th><th class="right">Adet × Birim</th><th>Vergi</th><th class="right">Tutar</th><th class="right">Satış Vergisi</th><th>Durum</th><th class="right">Sil</th></tr></thead><tbody>` +
       ioOrds.slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).map(o => {
-        const k = o.invoiceType === "faturasiz" ? 0 : ((+o.amount||0) - ((+o.amount||0)/1.10));
-        return `<tr><td class="num">${fmtDate(o.date)}</td><td style="font-weight:600;">${esc(o.desc)}</td><td>${o.invoiceType==="faturasiz"?'<span class="pill pill-amber">Faturasız</span>':'<span class="pill pill-blue">%10 KDV</span>'}</td><td class="right num" style="font-weight:700;">${fmt(o.amount)}</td><td class="right num" style="color:var(--accent);">${fmt(k)}</td><td><button class="st-btn ${o.status==='odendi'?'pill-green':'pill-amber'}" onclick="toggleIoOrderSt('${o.id}')">${o.status==='odendi'?'Ödendi':'Bekliyor'}</button></td><td class="right"><button class="icon-btn del" onclick="delIoOrder('${o.id}')">✕</button></td></tr>`;
-      }).join("") + `</tbody></table>` : `<div class="empty" style="padding:12px;">Henüz kişisel siparişin yok.</div>`;
+        const k = calcKdv(o);
+        const qtyTxt = o.qty && o.qty > 1 ? `${o.qty} × ${fmt(o.unitPrice || ((+o.amount||0)/o.qty))}` : (o.qty ? `${o.qty} ad` : "—");
+        return `<tr><td class="num">${fmtDate(o.date)}</td><td style="font-weight:600;">${esc(o.desc)}</td><td class="right num" style="font-size:12px;color:var(--text-2);">${qtyTxt}</td><td>${o.invoiceType==="faturasiz"?'<span class="pill pill-amber">Faturasız</span>':'<span class="pill pill-blue">%10 KDV</span>'}</td><td class="right num" style="font-weight:700;">${fmt(o.amount)}</td><td class="right num" style="color:var(--accent);font-weight:700;">${fmt(k)}</td><td><button class="st-btn ${o.status==='odendi'?'pill-green':'pill-amber'}" onclick="toggleIoOrderSt('${o.id}')">${o.status==='odendi'?'Ödendi':'Bekliyor'}</button></td><td class="right"><button class="icon-btn del" onclick="delIoOrder('${o.id}')">✕</button></td></tr>`;
+      }).join("") +
+      `</tbody><tfoot><tr style="background:#fef2f2;font-weight:800;"><td colspan="4">Dönem Toplamı (${ioOrds.length} sipariş)</td><td class="right num">${fmt(ioOrdTot)}</td><td class="right num" style="color:var(--accent);">${fmt(ioKdvTot)}</td><td colspan="2" style="font-size:11px;color:#b91c1c;">Satış Vergisi Toplamı</td></tr></tfoot></table>`
+      : `<div class="empty" style="padding:12px;">${showAll ? 'Henüz kişisel siparişin yok.' : 'Bu dönem için kişisel siparişin yok.'} Yukarıdan <strong>+ Sipariş Ekle</strong> ile ekleyebilirsin.</div>`;
+
+    const ordLabelMap = {};
+    ioAllOrds.forEach(o => { ordLabelMap[o.id] = (o.desc || "Sipariş").slice(0, 24); });
 
     const ioETbl = document.getElementById("io-exp-table");
-    if (ioETbl) ioETbl.innerHTML = ioExps.length ? `<table><thead><tr><th>Tarih</th><th>Tür</th><th>Açıklama</th><th class="right">Tutar</th><th>Durum</th><th class="right">Sil</th></tr></thead><tbody>` +
-      ioExps.slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).map(x =>
-        `<tr><td class="num">${fmtDate(x.date)}</td><td><span class="pill pill-blue">${esc(x.kind)}</span></td><td style="font-weight:600;">${esc(x.desc)}</td><td class="right num" style="font-weight:700;">${fmt(x.amount)}</td><td><button class="st-btn ${x.status==='odendi'?'pill-green':'pill-red'}" onclick="toggleIoExpSt('${x.id}')">${x.status==='odendi'?'Ödendi':'Borç / Bekliyor'}</button></td><td class="right"><button class="icon-btn del" onclick="delIoExp('${x.id}')">✕</button></td></tr>`
-      ).join("") + `</tbody></table>` : `<div class="empty" style="padding:12px;">Henüz nakışçı / atölye ödemesi veya borç kaydı yok.</div>`;
+    if (ioETbl) ioETbl.innerHTML = ioExps.length ? `<table><thead><tr><th>Tarih</th><th>Tür</th><th>Açıklama</th><th>Sipariş</th><th class="right">Adet × Birim</th><th class="right">Tutar</th><th>Durum</th><th class="right">Sil</th></tr></thead><tbody>` +
+      ioExps.slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).map(x => {
+        const qtyTxt = x.qty && x.qty > 1 ? `${x.qty} × ${fmt(x.unitPrice || ((+x.amount||0)/x.qty))}` : (x.qty ? `${x.qty} ad` : "—");
+        const linked = x.orderId && ordLabelMap[x.orderId] ? `<span class="pill pill-gray" style="font-size:10.5px;">${esc(ordLabelMap[x.orderId])}</span>` : `<span style="color:var(--muted);font-size:11px;">Genel</span>`;
+        return `<tr><td class="num">${fmtDate(x.date)}</td><td><span class="pill pill-blue">${esc(x.kind)}</span></td><td style="font-weight:600;">${esc(x.desc)}</td><td>${linked}</td><td class="right num" style="font-size:12px;color:var(--text-2);">${qtyTxt}</td><td class="right num" style="font-weight:700;">${fmt(x.amount)}</td><td><button class="st-btn ${x.status==='odendi'?'pill-green':'pill-red'}" onclick="toggleIoExpSt('${x.id}')">${x.status==='odendi'?'Ödendi':'Borç / Bekliyor'}</button></td><td class="right"><button class="icon-btn del" onclick="delIoExp('${x.id}')">✕</button></td></tr>`;
+      }).join("") +
+      `</tbody><tfoot><tr style="background:#f4f4f5;font-weight:800;"><td colspan="5">Dönem Masraf Toplamı (Ödenen: ${fmt(ioExpPaid)} · Kalan Borç: ${fmt(ioExpDebt)})</td><td class="right num">${fmt(ioExpTot)}</td><td colspan="2"></td></tr></tfoot></table>`
+      : `<div class="empty" style="padding:12px;">Henüz nakışçı / atölye ödemesi veya borç kaydı yok.</div>`;
 
     // Yönetici Kişisel Hesap (Alacak · Borç · Yaklaşan Ödeme — diğer hesaplara karışmaz)
     const aoDebts = (state.adminPersonal && state.adminPersonal.debts) || [];
@@ -4480,38 +4749,98 @@ window.NT_API_URL = "https://script.google.com/macros/s/AKfycbyu0Z-ag4BuiuAF9POX
       }).join("") + `</tbody></table>` : `<div class="empty" style="padding:14px;">Henüz kişisel alacak, borç veya yaklaşan ödeme kaydı yok.</div>`;
   }
 
+  window.ioScrollTo = function(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  window.ioFocusAddOrder = function() {
+    window.ioScrollTo("io-orders-section");
+    setTimeout(() => { const d = document.getElementById("io-o-desc"); if (d) d.focus(); }, 280);
+  };
+
+  const ioMonthInp = document.getElementById("io-month");
+  const ioAllChk = document.getElementById("io-all-months");
+  if (ioMonthInp) {
+    ioMonthInp.value = today().slice(0, 7);
+    ioMonthInp.addEventListener("change", () => { if (ioAllChk) ioAllChk.checked = false; renderPersonalAreas(); });
+  }
+  if (ioAllChk) ioAllChk.addEventListener("change", renderPersonalAreas);
+
   const ioOForm = document.getElementById("io-order-form");
   if (ioOForm) {
     document.getElementById("io-o-date").value = today();
+    const oQty = document.getElementById("io-o-qty");
+    const oUnit = document.getElementById("io-o-unit");
+    const oAmt = document.getElementById("io-o-amt");
+    const oInv = document.getElementById("io-o-inv");
+    const oPrev = document.getElementById("io-o-preview");
+    const updateIoOPrev = (fromQtyUnit) => {
+      const q = Math.max(1, parseFloat(oQty.value) || 1);
+      const u = parseFloat(oUnit.value) || 0;
+      if (fromQtyUnit && u > 0) oAmt.value = (q * u).toFixed(2).replace(/\.00$/, "");
+      const amt = parseFloat(oAmt.value) || 0;
+      if (amt > 0 && oPrev) {
+        const k = oInv.value === "faturasiz" ? 0 : (amt - amt / 1.10);
+        oPrev.style.display = "inline-block";
+        oPrev.innerHTML = `Tutar: <strong>${fmt(amt)}</strong> · Satış Vergisi (KDV): <strong style="color:var(--accent);">${fmt(k)}</strong> · Net: <strong>${fmt(amt - k)}</strong>`;
+      } else if (oPrev) {
+        oPrev.style.display = "none";
+      }
+    };
+    oQty.addEventListener("input", () => updateIoOPrev(true));
+    oUnit.addEventListener("input", () => updateIoOPrev(true));
+    oAmt.addEventListener("input", () => updateIoOPrev(false));
+    oInv.addEventListener("change", () => updateIoOPrev(false));
+
     ioOForm.addEventListener("submit", e => {
       e.preventDefault();
-      const amt = parseFloat(document.getElementById("io-o-amt").value) || 0;
+      const qty = Math.max(1, parseInt(oQty.value, 10) || 1);
+      const unitPrice = parseFloat(oUnit.value) || 0;
+      const amt = parseFloat(oAmt.value) || (unitPrice > 0 ? qty * unitPrice : 0);
       if (amt <= 0) return;
       state.imaPersonal.orders.unshift({
         id: "io_" + Date.now(), date: document.getElementById("io-o-date").value || today(),
         desc: document.getElementById("io-o-desc").value.trim(),
-        amount: amt, invoiceType: document.getElementById("io-o-inv").value,
+        qty, unitPrice: unitPrice || (amt / qty),
+        amount: amt, invoiceType: oInv.value,
         status: document.getElementById("io-o-st").value
       });
-      document.getElementById("io-o-desc").value = ""; document.getElementById("io-o-amt").value = "";
+      document.getElementById("io-o-desc").value = "";
+      oQty.value = "1"; oUnit.value = ""; oAmt.value = "";
+      if (oPrev) oPrev.style.display = "none";
       saveImaPersonalCloud(); renderPersonalAreas(); toast("Kişisel siparişin kaydedildi.");
     });
   }
   const ioEForm = document.getElementById("io-exp-form");
   if (ioEForm) {
     document.getElementById("io-e-date").value = today();
+    const eQty = document.getElementById("io-e-qty");
+    const eUnit = document.getElementById("io-e-unit");
+    const eAmt = document.getElementById("io-e-amt");
+    const syncIoEAmt = () => {
+      const q = Math.max(1, parseFloat(eQty.value) || 1);
+      const u = parseFloat(eUnit.value) || 0;
+      if (u > 0) eAmt.value = (q * u).toFixed(2).replace(/\.00$/, "");
+    };
+    eQty.addEventListener("input", syncIoEAmt);
+    eUnit.addEventListener("input", syncIoEAmt);
     ioEForm.addEventListener("submit", e => {
       e.preventDefault();
-      const amt = parseFloat(document.getElementById("io-e-amt").value) || 0;
+      const qty = Math.max(1, parseInt(eQty.value, 10) || 1);
+      const unitPrice = parseFloat(eUnit.value) || 0;
+      const amt = parseFloat(eAmt.value) || (unitPrice > 0 ? qty * unitPrice : 0);
       if (amt <= 0) return;
       state.imaPersonal.expenses.unshift({
         id: "ie_" + Date.now(), date: document.getElementById("io-e-date").value || today(),
         kind: document.getElementById("io-e-kind").value,
         desc: document.getElementById("io-e-desc").value.trim(),
+        orderId: (document.getElementById("io-e-order") && document.getElementById("io-e-order").value) || "",
+        qty, unitPrice: unitPrice || (amt / qty),
         amount: amt, status: document.getElementById("io-e-st").value
       });
-      document.getElementById("io-e-desc").value = ""; document.getElementById("io-e-amt").value = "";
-      saveImaPersonalCloud(); renderPersonalAreas(); toast("Ödeme/borç kaydın eklendi.");
+      document.getElementById("io-e-desc").value = "";
+      eQty.value = "1"; eUnit.value = ""; eAmt.value = "";
+      saveImaPersonalCloud(); renderPersonalAreas(); toast("Nakışçı/atölye kaydın eklendi.");
     });
   }
   const aoForm = document.getElementById("ao-debt-form");
